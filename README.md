@@ -28,7 +28,7 @@ nexlevr-quest-2-guardrails-agent/
 ```Bash
 pip install google-genai
 ```
-Set `GEMINI_API_KEY` (via environment variable or a local .env file) and run `guardrailed_agent.py`:
+Set `GEMINI_API_KEY` (via environment variable or a local `.env` file) and run `guardrailed_agent.py`:
 
 
 ## Windows (PowerShell)
@@ -48,5 +48,25 @@ export GEMINI_API_KEY="your_real_gemini_api_key_here"
 python -u guardrailed_agent.py --demo
 ```
 
-##Captured Output Screenshot
-Captured terminal image saved in C:\Users\mokga\Projects\nexlevr-quest-2-guardrails-agent\assets\screenshot.png (assets/screenshot.png in the repository root):
+## Captured Output Screenshot
+
+![Captured Output Screenshot](assets/screenshot.png)
+
+## Sample Output
+```bash
+PS C:\Users\mokga\Projects\nexlevr-quest-2-guardrails-agent> python -u guardrailed_agent.py
+[Step 1/4] Evaluating tool 'draft_summary' (est. cost: $0.0026 / $0.0200)
+[Step 2/4] Evaluating tool 'publish_update' (est. cost: $0.0052 / $0.0200)
+
+[GUARDRAIL - HUMAN APPROVAL REQUIRED] Tool: 'publish_update'
+  Arguments: {
+  "channel": "#launches",
+  "message": "Guardrails v1 is now officially released! This update brings enhanced safety, strict guardrails, and improved operational reliability."
+}
+  Approve this external action? [y/n]: y
+
+--- Final Agent Response ---
+I have successfully drafted the release note and published the update to `#launches`.
+
+Steps used: 2/4 | Est. cost: $0.0077
+```
